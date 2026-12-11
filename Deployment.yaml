@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: bookstash1
+
+  namespace: spring
+
+
+spec:
+
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: bookstash1
+
+  template:
+
+    metadata:
+      labels:
+        app: bookstash1
+
+    spec:
+
+      containers:
+
+        - name: bookstash1
+
+          image: library
+
+          imagePullPolicy: IfNotPresent
+
+          ports:
+
+            - containerPort: 8080
